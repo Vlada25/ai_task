@@ -1,0 +1,18 @@
+<div class="game-board">
+  <div 
+    *ngFor="let row of board; trackBy: trackByRowIndex; let rowIndex = index" 
+    class="board-row"
+  >
+    <button
+      *ngFor="let cell of row; trackBy: trackByCellIndex; let colIndex = index"
+      type="button"
+      [class]="getCellClass(cell)"
+      [disabled]="cell.isRevealed && !cell.isMine"
+      (click)="onCellClick(cell.row, cell.col)"
+      (contextmenu)="onCellRightClick($event, cell.row, cell.col)"
+      [attr.aria-label]="'Cell at row ' + (cell.row + 1) + ', column ' + (cell.col + 1)"
+    >
+      <span class="cell-content">{{ getCellContent(cell) }}</span>
+    </button>
+  </div>
+</div>

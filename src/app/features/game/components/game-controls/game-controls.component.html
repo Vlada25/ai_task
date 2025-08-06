@@ -1,0 +1,69 @@
+<div class="game-controls">
+  <!-- Game Status Header -->
+  <div class="game-header">
+    <div class="mines-counter">
+      <span class="counter-label">Mines</span>
+      <span class="counter-value">{{ formatMinesLeft(minesLeft) }}</span>
+    </div>
+    
+    <div class="game-status">
+      <button 
+        type="button"
+        class="face-button"
+        (click)="onNewGame()"
+        [title]="gameStatusText"
+      >
+        {{ faceEmoji }}
+      </button>
+      <div class="status-text">{{ gameStatusText }}</div>
+    </div>
+    
+    <div class="timer">
+      <span class="counter-label">Time</span>
+      <span class="counter-value">{{ formatTime(timeElapsed) }}</span>
+    </div>
+  </div>
+
+  <!-- Game Controls -->
+  <div class="controls-section">
+    <div class="difficulty-selector">
+      <label for="difficulty-select" class="difficulty-label">Difficulty:</label>
+      <select 
+        id="difficulty-select"
+        class="difficulty-select"
+        [value]="selectedDifficulty"
+        (change)="onDifficultyChange($any($event.target).value)"
+      >
+        <option 
+          *ngFor="let option of getDifficultyOptions()" 
+          [value]="option.value"
+          [selected]="option.value === selectedDifficulty"
+        >
+          {{ option.label }}
+        </option>
+      </select>
+    </div>
+    
+    <button 
+      type="button"
+      class="new-game-button"
+      (click)="onNewGame()"
+    >
+      New Game
+    </button>
+  </div>
+
+  <!-- Game Info -->
+  <div class="game-info" *ngIf="gameStats">
+    <div class="info-item">
+      <span class="info-label">Board:</span>
+      <span class="info-value">
+        {{ difficultyConfigs[selectedDifficulty].rows }} × {{ difficultyConfigs[selectedDifficulty].cols }}
+      </span>
+    </div>
+    <div class="info-item">
+      <span class="info-label">Total Mines:</span>
+      <span class="info-value">{{ difficultyConfigs[selectedDifficulty].mines }}</span>
+    </div>
+  </div>
+</div>

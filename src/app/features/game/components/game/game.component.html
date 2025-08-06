@@ -1,0 +1,40 @@
+<div class="game-container">
+  <header class="game-header">
+    <h1 class="game-title">
+      <span class="title-icon">💣</span>
+      Minesweeper
+      <span class="title-icon">💎</span>
+    </h1>
+    <p class="game-subtitle">Classic puzzle game - Find all mines without exploding them!</p>
+  </header>
+
+  <main class="game-content">
+    <app-game-controls
+      [gameStats]="gameStats"
+      (newGame)="onNewGame($event)"
+      (difficultyChange)="onDifficultyChange($event)"
+    ></app-game-controls>
+
+    <div class="game-board-container">
+      <app-game-board
+        [board]="board"
+        (cellClick)="onCellClick($event)"
+        (cellRightClick)="onCellRightClick($event)"
+      ></app-game-board>
+    </div>
+
+    <div class="game-instructions">
+      <h3>How to Play:</h3>
+      <ul>
+        <li><strong>Left click</strong> to reveal a cell</li>
+        <li><strong>Right click</strong> to flag/unflag a potential mine</li>
+        <li>Numbers show how many mines are adjacent to that cell</li>
+        <li>Find all mines without clicking on them to win!</li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="game-footer">
+    <p>&copy; 2024 Angular Minesweeper - Built with Angular 17</p>
+  </footer>
+</div>
